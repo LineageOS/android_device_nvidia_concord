@@ -134,11 +134,6 @@ $(strip $1)/br_bct_BR.bct: $(INSTALLED_KERNEL_TARGET) $(INSTALLED_TOS_TARGET) $(
 	cat $(strip $1)/bytes.txt >> $(strip $1)/qspi_bootblob_ver.txt
 	echo -n " CRC32:" >> $(strip $1)/qspi_bootblob_ver.txt
 	cat $(strip $1)/crc.txt >> $(strip $1)/qspi_bootblob_ver.txt
-	sed -i '/misc.txt/d' $(strip $1)/$(notdir $(strip $(2)))
-	sed -i '/super_meta_only.img/d' $(strip $1)/$(notdir $(strip $(2)))
-	sed -i '/boot.img/d' $(strip $1)/$(notdir $(strip $(2)))
-	sed -i '/tegra234-p.*dtb/d' $(strip $1)/$(notdir $(strip $(2)))
-	sed -i '/vbmeta_skip.img/d' $(strip $1)/$(notdir $(strip $(2)))
 	cd $(strip $1); PYTHONDONTWRITEBYTECODE=1 PATH=$(abspath $(HOST_OUT_EXECUTABLES)):$(BUILD_TOP)/prebuilts/build-tools/path/linux-x86:$$PATH $(TEGRAFLASH_PATH)/tegraflash.py \
 		--chip 0x23 \
 		--bl uefi_jetson_with_dtb.bin \
@@ -245,16 +240,16 @@ $(call t234_bl_signing_rule, \
 )
 endef
 
-$(eval $(call p3710_bl_signing_rule, $(P3710-0000_SIGNED_PATH), 0000, 0000, $(CONCORD_FLASH)/flash_android_t234_sdmmc.xml, tegra234-p3701-0000-p3737-0000.dtb))
-$(eval $(call p3710_bl_signing_rule, $(P3710-0004_SIGNED_PATH), 0004, 0000, $(CONCORD_FLASH)/flash_android_t234_sdmmc.xml, tegra234-p3701-0004-p3737-0000.dtb))
-$(eval $(call p3710_bl_signing_rule, $(P3710-0005_SIGNED_PATH), 0005, 0005, $(CONCORD_FLASH)/flash_android_t234_sdmmc.xml, tegra234-p3701-0000-p3737-0000.dtb))
+$(eval $(call p3710_bl_signing_rule, $(P3710-0000_SIGNED_PATH), 0000, 0000, $(CONCORD_FLASH)/flash_android_t234_qspi_agx.xml, tegra234-p3701-0000-p3737-0000.dtb))
+$(eval $(call p3710_bl_signing_rule, $(P3710-0004_SIGNED_PATH), 0004, 0000, $(CONCORD_FLASH)/flash_android_t234_qspi_agx.xml, tegra234-p3701-0004-p3737-0000.dtb))
+$(eval $(call p3710_bl_signing_rule, $(P3710-0005_SIGNED_PATH), 0005, 0005, $(CONCORD_FLASH)/flash_android_t234_qspi_agx.xml, tegra234-p3701-0000-p3737-0000.dtb))
 
-$(eval $(call p3766_bl_signing_rule, $(P3766-0000_SIGNED_PATH), TE980M-A1, 0000, 0000, 0000, $(CONCORD_FLASH)/flash_android_t234_qspi_nvme.xml, tegra234-p3767-0000-p3768-0000-a0-android.dtb))
-$(eval $(call p3766_bl_signing_rule, $(P3766-0001_SIGNED_PATH), TE980M-A1, 0001, 0001, 0001, $(CONCORD_FLASH)/flash_android_t234_qspi_nvme.xml, tegra234-p3767-0001-p3768-0000-a0-android.dtb))
-$(eval $(call p3766_bl_signing_rule, $(P3766-0002_SIGNED_PATH), TE980M-A1, 0000, 0000, 0002, $(CONCORD_FLASH)/flash_android_t234_qspi_sd.xml,   tegra234-p3767-0000-p3768-0000-a0-android.dtb))
-$(eval $(call p3766_bl_signing_rule, $(P3766-0003_SIGNED_PATH), TE950M-A1, 0003, 0001, 0003, $(CONCORD_FLASH)/flash_android_t234_qspi_nvme.xml, tegra234-p3767-0003-p3768-0000-a0-android.dtb))
-$(eval $(call p3766_bl_signing_rule, $(P3766-0004_SIGNED_PATH), TE950M-A1, 0004, 0004, 0004, $(CONCORD_FLASH)/flash_android_t234_qspi_nvme.xml, tegra234-p3767-0004-p3768-0000-a0-android.dtb))
-$(eval $(call p3766_bl_signing_rule, $(P3766-0005_SIGNED_PATH), TE950M-A1, 0003, 0001, 0005, $(CONCORD_FLASH)/flash_android_t234_qspi_sd.xml,   tegra234-p3767-0003-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0000_SIGNED_PATH), TE980M-A1, 0000, 0000, 0000, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml, tegra234-p3767-0000-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0001_SIGNED_PATH), TE980M-A1, 0001, 0001, 0001, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml, tegra234-p3767-0001-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0002_SIGNED_PATH), TE980M-A1, 0000, 0000, 0002, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml,   tegra234-p3767-0000-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0003_SIGNED_PATH), TE950M-A1, 0003, 0001, 0003, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml, tegra234-p3767-0003-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0004_SIGNED_PATH), TE950M-A1, 0004, 0004, 0004, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml, tegra234-p3767-0004-p3768-0000-a0-android.dtb))
+$(eval $(call p3766_bl_signing_rule, $(P3766-0005_SIGNED_PATH), TE950M-A1, 0003, 0001, 0005, $(CONCORD_FLASH)/flash_android_t234_qspi_nx.xml,   tegra234-p3767-0003-p3768-0000-a0-android.dtb))
 
 ifneq ($(TEGRA_DERIVATIVE_FIRMWARE),)
 include $(TEGRA_DERIVATIVE_FIRMWARE)
