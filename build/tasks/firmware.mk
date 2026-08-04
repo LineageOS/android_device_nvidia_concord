@@ -389,5 +389,5 @@ $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload: $(_kernel_blob) $(produc
 .PHONY: kernel_only_payload
 kernel_only_payload: $(_kernel_blob)
 
-$(call intermediates-dir-for,EXECUTABLES,nv_bootloader_payload_updater-efi.product)/nv_bootloader_payload_updater-efi: $(TARGET_OUT_PRODUCT_ETC)/firmware/TEGRA_BL.Cap $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload
+$(TARGET_OUT_PRODUCT_EXECUTABLES)/nv_bootloader_payload_updater-efi: $(TARGET_OUT_PRODUCT_ETC)/firmware/TEGRA_BL.Cap $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload
 endif
