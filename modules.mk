@@ -117,8 +117,6 @@ BOOT_KERNEL_MODULES := \
     mc-utils.ko \
     tsecriscv.ko \
     drm_display_helper.ko \
-    tegra_hv.ko \
-    ivc_ext.ko \
     nvidia.ko \
     nvidia-modeset.ko \
     nvidia-drm.ko \
