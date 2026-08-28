@@ -16,4 +16,4 @@ on init
     mount efivarfs none /sys/firmware/efi/efivars context=u:object_r:sysfs_efivar:s0
 
     # If tegra-dce and nvidia-drm are loaded by modules.load, probe fails
-    exec u:r:modprobe:s0 -- /system/bin/modprobe -a nvidia-drm
+    exec u:r:vendor_modprobe:s0 -- /system/bin/modprobe -a -d /lib/modules nvidia-drm

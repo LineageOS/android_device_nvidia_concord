@@ -17,7 +17,6 @@
 # Gpu driver
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     governor_pod_scaling \
-    nvidia-drm \
     nvmap \
     nvgpu
 
