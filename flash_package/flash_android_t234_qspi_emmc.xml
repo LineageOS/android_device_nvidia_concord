@@ -609,7 +609,7 @@
             <filename> tegra234-p3701-p3737.dtb </filename>
             <description> **Required.** Slot A; contains kernel device tree blob. </description>
         </partition>
-        <partition name="kernel-dtbo_a" type="data">
+        <partition name="dtbo_a" type="data">
             <allocation_policy> sequential </allocation_policy>
             <filesystem_type> basic </filesystem_type>
             <size> 786432 </size>
@@ -686,7 +686,7 @@
             <filename> tegra234-p3701-p3737.dtb </filename>
             <description> **Required.** Slot B; contains kernel device tree blob. </description>
         </partition>
-        <partition name="kernel-dtbo_b" type="data">
+        <partition name="dtbo_b" type="data">
             <allocation_policy> sequential </allocation_policy>
             <filesystem_type> basic </filesystem_type>
             <size> 786432 </size>
