@@ -96,6 +96,7 @@ BOOT_KERNEL_MODULES := \
     spi-tegra210-quad.ko \
     rtc-tegra.ko \
     nvidia-vrs-pseq.ko \
+    nvvrs-pseq-rtc.ko \
     gpio-tegra186.ko \
     phy-tegra194-p2u.ko \
     pcie-tegra194.ko \
@@ -160,6 +161,7 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := \
     spi-tegra210-quad \
     rtc-tegra \
     nvidia-vrs-pseq \
+    nvvrs-pseq-rtc \
     gpio-tegra186 \
     phy-tegra194-p2u \
     pcie-tegra194 \
