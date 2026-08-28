@@ -51,10 +51,13 @@ include device/nvidia/concord/vendor/concord-vendor.mk
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += device/nvidia/concord
 
+# Enforce generic ramdisk allow list
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+
 # Init related
 PRODUCT_COPY_FILES += \
     $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/fstab.concord:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.$(model)) \
-    $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/fstab.concord:$(TARGET_COPY_OUT_RAMDISK)/fstab.$(model)) \
+    $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/fstab.concord:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.$(model)) \
     $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/init.concord.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.$(model).rc) \
     $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/init.recovery.concord.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.$(model).rc) \
     $(foreach model,$(TARGET_TEGRA_MODELS),device/nvidia/concord/initfiles/power.concord.rc:$(TARGET_COPY_OUT_ODM)/etc/power.$(model).rc) \
