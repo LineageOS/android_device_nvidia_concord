@@ -650,7 +650,7 @@
             <percent_reserved> 0 </percent_reserved>
             <filename> tegra234-p3767-p3768.dtb </filename>
         </partition>
-        <partition name="kernel-dtbo_a" type="data">
+        <partition name="dtbo_a" type="data">
             <allocation_policy> sequential </allocation_policy>
             <filesystem_type> basic </filesystem_type>
             <size> 786432 </size>
@@ -725,7 +725,7 @@
             <percent_reserved> 0 </percent_reserved>
             <filename> tegra234-p3767-p3768.dtb </filename>
         </partition>
-        <partition name="kernel-dtbo_b" type="data">
+        <partition name="dtbo_b" type="data">
             <allocation_policy> sequential </allocation_policy>
             <filesystem_type> basic </filesystem_type>
             <size> 786432 </size>
