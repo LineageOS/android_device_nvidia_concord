@@ -99,7 +99,7 @@ cp p3710-${BPMPSKU}-devkit.bin ../user/p3710.bin;
 declare -a FLASH_CMD_FLASH_BL=(
   --bl uefi_jetson_with_dtb.bin
   --odmdata gbe-uphy-config-22,hsstp-lane-map-3,nvhs-uphy-config-0,hsio-uphy-config-0,gbe0-enable-10g
-  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-p3737-audio-codec-rt5658-40pin.dtbo,tegra234-p3737-overlay.dtbo,tegra234-p3701-overlay.dtbo
+  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-android-bl.dtbo,tegra234-p3737-overlay.dtbo
   --bldtb tegra234-p3701-p3737.dtb
   --applet mb1_t234_prod.bin
   --chip "0x23"
@@ -146,7 +146,7 @@ cp tegra234-bpmp-3701-${BPMPSKU}-3737-0000.dtb tegra234-bpmp.dtb;
 declare -a FLASH_CMD_FLASH_USER=(
   --bl uefi_jetson_with_dtb.bin
   --odmdata gbe-uphy-config-22,hsstp-lane-map-3,nvhs-uphy-config-0,hsio-uphy-config-0,gbe0-enable-10g
-  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-p3737-audio-codec-rt5658-40pin.dtbo,tegra234-p3737-overlay.dtbo,tegra234-p3701-overlay.dtbo
+  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-android-bl.dtbo,tegra234-p3737-overlay.dtbo
   --bldtb tegra234-p3701-p3737.dtb
   --applet mb1_t234_prod.bin
   --chip "0x23"
