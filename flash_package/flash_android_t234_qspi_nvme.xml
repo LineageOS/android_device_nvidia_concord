@@ -657,6 +657,7 @@
             <file_system_attribute> 0 </file_system_attribute>
             <allocation_attribute> 8 </allocation_attribute>
             <percent_reserved> 0 </percent_reserved>
+            <filename> dtbo.img </filename>
         </partition>
         <partition name="init_boot_a" type="data">
             <allocation_policy> sequential </allocation_policy>
@@ -732,6 +733,7 @@
             <file_system_attribute> 0 </file_system_attribute>
             <allocation_attribute> 8 </allocation_attribute>
             <percent_reserved> 0 </percent_reserved>
+            <filename> dtbo.img </filename>
         </partition>
         <partition name="init_boot_b" type="data">
             <allocation_policy> sequential </allocation_policy>

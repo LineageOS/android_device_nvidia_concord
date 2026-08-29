@@ -99,11 +99,13 @@ $(_p3710_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(DTB_PATH)/tegra234-p3737-overlay.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/bootloader/
+	@cp $(DTB_PATH)/dtbo_t23x.img $(dir $@)/bootloader/dtbo.img
 	@cp $(INSTALLED_EDK2_DTBO_TARGETS) $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3701-0000-p3737-0000.dtb $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3737-overlay.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/user/
+	@cp $(DTB_PATH)/dtbo_t23x.img $(dir $@)/user/dtbo.img
 	@cp $(CONCORD_BCT_BL)/* $(dir $@)/bootloader/
 	@cp $(CONCORD_BCT_USER)/* $(dir $@)/user/
 	@cp $(CONCORD_FLASH)/tegra234-mb2-bct-scr-p3701-0000-lineage.dts $(dir $@)/bootloader/
@@ -178,6 +180,7 @@ $(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(DTB_PATH)/tegra234-p3767-overlay.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/bootloader/
+	@cp $(DTB_PATH)/dtbo_t23x.img $(dir $@)/bootloader/dtbo.img
 	@cp $(INSTALLED_EDK2_DTBO_TARGETS) $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3767-0000-p3768-0000-a0-android.dtb $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3767-0001-p3768-0000-a0-android.dtb $(dir $@)/user/
@@ -186,6 +189,7 @@ $(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(DTB_PATH)/tegra234-p3767-overlay.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/user/
+	@cp $(DTB_PATH)/dtbo_t23x.img $(dir $@)/user/dtbo.img
 	@cp $(CONCORD_BCT_BL)/* $(dir $@)/bootloader/
 	@cp $(CONCORD_BCT_USER)/* $(dir $@)/user/
 	@rm -f $(dir $@)/bootloader/*p3701*
