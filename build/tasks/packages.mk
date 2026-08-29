@@ -96,15 +96,13 @@ $(_p3710_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@$(LPFLASH_HOST) $(dir $@)/user/super_meta_only.img $(INSTALLED_SUPER_EMPTY_TARGET)
 	@cp $(INSTALLED_EDK2_DTBO_TARGETS) $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-p3701-0000-p3737-0000.dtb $(dir $@)/bootloader/
-	@cp $(DTB_PATH)/tegra234-p3737-audio-codec-rt5658-40pin.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-p3737-overlay.dtbo $(dir $@)/bootloader/
-	@cp $(DTB_PATH)/tegra234-p3701-overlay.dtbo $(dir $@)/bootloader/
+	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/bootloader/
 	@cp $(INSTALLED_EDK2_DTBO_TARGETS) $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3701-0000-p3737-0000.dtb $(dir $@)/user/
-	@cp $(DTB_PATH)/tegra234-p3737-audio-codec-rt5658-40pin.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3737-overlay.dtbo $(dir $@)/user/
-	@cp $(DTB_PATH)/tegra234-p3701-overlay.dtbo $(dir $@)/user/
+	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/user/
 	@cp $(CONCORD_BCT_BL)/* $(dir $@)/bootloader/
 	@cp $(CONCORD_BCT_USER)/* $(dir $@)/user/
@@ -178,6 +176,7 @@ $(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(DTB_PATH)/tegra234-p3767-0003-p3768-0000-a0-android.dtb $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-p3767-0004-p3768-0000-a0-android.dtb $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-p3767-overlay.dtbo $(dir $@)/bootloader/
+	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/bootloader/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/bootloader/
 	@cp $(INSTALLED_EDK2_DTBO_TARGETS) $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3767-0000-p3768-0000-a0-android.dtb $(dir $@)/user/
@@ -185,6 +184,7 @@ $(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(DTB_PATH)/tegra234-p3767-0003-p3768-0000-a0-android.dtb $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3767-0004-p3768-0000-a0-android.dtb $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-p3767-overlay.dtbo $(dir $@)/user/
+	@cp $(DTB_PATH)/tegra234-android-bl.dtbo $(dir $@)/user/
 	@cp $(DTB_PATH)/tegra234-carveouts.dtbo $(dir $@)/user/
 	@cp $(CONCORD_BCT_BL)/* $(dir $@)/bootloader/
 	@cp $(CONCORD_BCT_USER)/* $(dir $@)/user/

@@ -124,7 +124,7 @@ cp p3766-${NCTSKU}-devkit.bin ../user/p3766.bin;
 declare -a FLASH_CMD_FLASH_BL=(
   --bl uefi_jetson_with_dtb.bin
   --odmdata gbe-uphy-config-8,hsstp-lane-map-3,hsio-uphy-config-0
-  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-p3767-overlay.dtbo
+  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-android-bl.dtbo,tegra234-p3767-overlay.dtbo
   --bldtb tegra234-p3767-p3768.dtb
   --applet mb1_t234_prod.bin
   --chip "0x23"
@@ -171,7 +171,7 @@ cp tegra234-bpmp-3767-${ARVALASKU}-3768-super.dtb tegra234-bpmp.dtb;
 declare -a FLASH_CMD_FLASH_USER=(
   --bl uefi_jetson_with_dtb.bin
   --odmdata gbe-uphy-config-8,hsstp-lane-map-3,hsio-uphy-config-0
-  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-p3767-overlay.dtbo
+  --overlay_dtb AndroidConfig.dtbo,SetEkd2TestFmpPkcs7Cert.dtbo,tegra234-carveouts.dtbo,tegra234-android-bl.dtbo,tegra234-p3767-overlay.dtbo
   --bldtb tegra234-p3767-p3768.dtb
   --applet mb1_t234_prod.bin
   --chip "0x23"
