@@ -80,6 +80,10 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     tegra-drm-next
 
+# CEC
+BOARD_VENDOR_KERNEL_MODULES_LOAD += \
+    tegra_cec-oot
+
 
 # Copy to boot
 BOOT_KERNEL_MODULES := \
