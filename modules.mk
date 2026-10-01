@@ -78,7 +78,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
 
 # Tegra-drm, for falcons such vic and nvdec
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
-    tegra-drm-next
+    tegra-drm
 
 # CEC
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
@@ -115,7 +115,7 @@ BOOT_KERNEL_MODULES := \
     tegra-bpmp-thermal.ko \
     cqhci.ko \
     sdhci-tegra.ko \
-    host1x-next.ko \
+    host1x.ko \
     tegra-dce.ko \
     host1x-nvhost.ko \
     mc-utils.ko \
@@ -124,7 +124,6 @@ BOOT_KERNEL_MODULES := \
     nvidia.ko \
     nvidia-modeset.ko \
     nvidia-drm.ko \
-    nvhwpm.ko \
     tegra-se-kds.ko \
     tegra-se.ko \
     tegra-se-nvrng.ko \
@@ -177,7 +176,6 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := \
     pwm-tegra-tachometer \
     tegra-bpmp-thermal \
     sdhci-tegra \
-    nvhwpm \
     tegra-dce \
     tegra-se \
     tegra-se-nvrng \
