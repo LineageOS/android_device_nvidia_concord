@@ -393,5 +393,12 @@ $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload: $(_kernel_blob) $(produc
 .PHONY: kernel_only_payload
 kernel_only_payload: $(_kernel_blob)
 
-$(TARGET_OUT_PRODUCT_EXECUTABLES)/nv_bootloader_payload_updater-efi: $(TARGET_OUT_PRODUCT_ETC)/firmware/TEGRA_BL.Cap $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload
+$(TARGET_OUT_PRODUCT_ETC)/firmware/bmp_update_payload: $(PRODUCT_OUT)/bmp.blob $(productimage_intermediates)/file_list.txt
+	$(hide) cp $< $@
+	$(hide) grep etc/firmware/bmp_update_payload $(productimage_intermediates)/file_list.txt > /dev/null 2>&1 || echo etc/firmware/bmp_update_payload >> $(productimage_intermediates)/file_list.txt
+
+.PHONY: bmp_update_payload
+bmp_update_payload: $(PRODUCT_OUT)/bmp.blob
+
+$(TARGET_OUT_PRODUCT_EXECUTABLES)/nv_bootloader_payload_updater-efi: $(TARGET_OUT_PRODUCT_ETC)/firmware/TEGRA_BL.Cap $(TARGET_OUT_PRODUCT_ETC)/firmware/kernel_only_payload $(TARGET_OUT_PRODUCT_ETC)/firmware/bmp_update_payload
 endif

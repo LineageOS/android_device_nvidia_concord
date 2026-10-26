@@ -74,6 +74,13 @@ PRODUCT_COPY_FILES += \
     device/nvidia/tegra-common/audio/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml
 endif
 
+# Bootloader images
+TEGRA_BOOT_LOGO ?= \
+    $(BUILD_TOP)/vendor/nvidia/common/rel-shield-r/BMP/nvidia720.bmp nvidia 720; \
+    $(BUILD_TOP)/vendor/nvidia/common/rel-shield-r/BMP/nvidia1080.bmp nvidia 1080; \
+    $(BUILD_TOP)/vendor/nvidia/common/rel-shield-r/BMP/sata_fw_ota720.bmp sata_fw_ota 720; \
+    $(BUILD_TOP)/vendor/nvidia/common/rel-shield-r/BMP/sata_fw_ota1080.bmp sata_fw_ota 1080;
+
 # Fingerprint override
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=NVIDIA/concord/concord:11/RQ1A.210105.003/13961456_3871.0251:user/release-keys

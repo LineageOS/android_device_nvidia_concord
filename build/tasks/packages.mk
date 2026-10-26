@@ -25,6 +25,7 @@ COMMON_FLASH     := $(BUILD_TOP)/device/nvidia/tegra-common/flash_package
 TNSPEC_PY      := $(BUILD_TOP)/vendor/nvidia/common/rel-24/tegraflash/tnspec.py
 CONCORD_TNSPEC := $(BUILD_TOP)/device/nvidia/concord/tnspec/concord.json
 
+INSTALLED_BMP_BLOB_TARGET      := $(PRODUCT_OUT)/bmp.blob
 INSTALLED_KERNEL_TARGET        := $(PRODUCT_OUT)/kernel
 INSTALLED_SUPER_EMPTY_TARGET   := $(PRODUCT_OUT)/super_empty.img
 INSTALLED_BOOT_TARGET          := $(PRODUCT_OUT)/boot.img
@@ -46,7 +47,7 @@ endif
 
 _p3710_package_archive := $(call intermediates-dir-for,ETC,p3710_flash_package)/p3710_flash_package.txz
 
-$(_p3710_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $(INSTALLED_INITBOOT_TARGET) $(INSTALLED_VENDORBOOT_TARGET) $(TOYBOX_HOST) $(AVBTOOL_HOST) $(INSTALLED_SUPER_EMPTY_TARGET) $(LPFLASH_HOST) $(INSTALLED_TIANOCORE_TARGET) $(INSTALLED_EDK2_DTBO_TARGETS) $(INSTALLED_TOS_TARGET)
+$(_p3710_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $(INSTALLED_INITBOOT_TARGET) $(INSTALLED_VENDORBOOT_TARGET) $(TOYBOX_HOST) $(AVBTOOL_HOST) $(INSTALLED_SUPER_EMPTY_TARGET) $(LPFLASH_HOST) $(INSTALLED_TIANOCORE_TARGET) $(INSTALLED_EDK2_DTBO_TARGETS) $(INSTALLED_TOS_TARGET) $(INSTALLED_BMP_BLOB_TARGET)
 	@rm -f $(abspath $@)
 	@mkdir -p $(dir $@)/bootloader/tegraflash
 	@mkdir -p $(dir $@)/user/tegraflash
@@ -85,6 +86,7 @@ $(_p3710_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@rm $(dir $@)/bootloader/bpmp_t234-TE980M-A1_prod.bin
 	@rm $(dir $@)/user/bpmp_t234-TE950M-A1_prod.bin
 	@rm $(dir $@)/user/bpmp_t234-TE980M-A1_prod.bin
+	@cp $(INSTALLED_BMP_BLOB_TARGET) $(dir $@)/user/
 	@python3 $(TNSPEC_PY) nct new p3710-0000-devkit -o $(dir $@)/bootloader/p3710-0000-devkit.bin --spec $(CONCORD_TNSPEC)
 	@python3 $(TNSPEC_PY) nct new p3710-0004-devkit -o $(dir $@)/bootloader/p3710-0004-devkit.bin --spec $(CONCORD_TNSPEC)
 	@python3 $(TNSPEC_PY) nct new p3710-0005-devkit -o $(dir $@)/bootloader/p3710-0005-devkit.bin --spec $(CONCORD_TNSPEC)
@@ -122,7 +124,7 @@ p3710_flash_package: $(PRODUCT_OUT)/p3710_flash_package.txz
 
 _p3766_package_archive := $(call intermediates-dir-for,ETC,p3766_flash_package)/p3766_flash_package.txz
 
-$(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $(INSTALLED_INITBOOT_TARGET) $(INSTALLED_VENDORBOOT_TARGET) $(TOYBOX_HOST) $(AVBTOOL_HOST) $(INSTALLED_SUPER_EMPTY_TARGET) $(LPFLASH_HOST) $(INSTALLED_TIANOCORE_TARGET) $(INSTALLED_EDK2_DTBO_TARGETS) $(INSTALLED_TOS_TARGET)
+$(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $(INSTALLED_INITBOOT_TARGET) $(INSTALLED_VENDORBOOT_TARGET) $(TOYBOX_HOST) $(AVBTOOL_HOST) $(INSTALLED_SUPER_EMPTY_TARGET) $(LPFLASH_HOST) $(INSTALLED_TIANOCORE_TARGET) $(INSTALLED_EDK2_DTBO_TARGETS) $(INSTALLED_TOS_TARGET) $(INSTALLED_BMP_BLOB_TARGET)
 	@rm -f $(abspath $@)
 	@mkdir -p $(dir $@)/bootloader/tegraflash
 	@mkdir -p $(dir $@)/user/tegraflash
@@ -160,6 +162,7 @@ $(_p3766_package_archive): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_BOOT_TARGET) $
 	@cp $(INSTALLED_TIANOCORE_TARGET) $(dir $@)/bootloader/uefi_jetson.bin
 	@rm $(dir $@)/bootloader/bpmp_t234-TE990M-A1_prod.bin
 	@rm $(dir $@)/user/bpmp_t234-TE990M-A1_prod.bin
+	@cp $(INSTALLED_BMP_BLOB_TARGET) $(dir $@)/user/
 	@python3 $(TNSPEC_PY) nct new p3766-0000-devkit -o $(dir $@)/bootloader/p3766-0000-devkit.bin --spec $(CONCORD_TNSPEC)
 	@python3 $(TNSPEC_PY) nct new p3766-0001-devkit -o $(dir $@)/bootloader/p3766-0001-devkit.bin --spec $(CONCORD_TNSPEC)
 	@python3 $(TNSPEC_PY) nct new p3766-0002-devkit -o $(dir $@)/bootloader/p3766-0002-devkit.bin --spec $(CONCORD_TNSPEC)
