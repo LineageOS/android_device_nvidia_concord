@@ -128,7 +128,12 @@ void vendor_load_properties()
 
 		vendor_set_nvpmodel(&ti);
 
+		std::string perfmgr_suffix;
 		if (ti.is_model(3701, 0) || ti.is_model(3701, 5))
-			ti.property_set("vendor.powerhal.config", "powerhint.rau.json");
+			perfmgr_suffix += ".rau";
+		if (ti.property_get("ro.hardware.vulkan") == "nouveau")
+			perfmgr_suffix += ".nvgpu";
+
+		ti.property_set("vendor.powerhal.config", "powerhint" + perfmgr_suffix + ".json");
 	}
 }

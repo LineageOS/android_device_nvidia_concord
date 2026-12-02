@@ -88,7 +88,9 @@ PRODUCT_COPY_FILES += \
 # Power
 ifeq ($(TARGET_POWER_HAL),perfmgr-lineage)
 PRODUCT_PACKAGES += \
-    powerhint.rau.json
+    powerhint.nvgpu.json \
+    powerhint.rau.json \
+    powerhint.rau.nvgpu.json
 endif
 
 # Shipping API
