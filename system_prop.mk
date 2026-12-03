@@ -11,3 +11,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # fastbootd
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.fastbootd.available=true
+
+# Graphics
+ifeq ($(TARGET_GRAPHICS),mesa)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.mesa.loader.driver.override=zink \
+    vendor.mesa.nvk.on.nvgpu=true
+endif
